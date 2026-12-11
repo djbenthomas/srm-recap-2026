@@ -158,6 +158,50 @@ h2 em{font-style:italic;color:var(--frost)}
   .roomgrid .frame:first-child img{aspect-ratio:auto;height:100%}
 }
 
+/* ---------- films ---------- */
+.films{background:linear-gradient(180deg,#070b14,#0a1120 55%,#070b14)}
+.vgrid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(12px,2.4vw,24px);
+  max-width:700px;margin:clamp(30px,5vw,52px) auto 0;
+}
+.vcard{margin:0}
+.vwrap{
+  position:relative;aspect-ratio:9/16;background:#000;overflow:hidden;cursor:pointer;
+  border:1px solid rgba(157,192,226,.18);border-radius:2px;
+}
+.vwrap::after{
+  content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,11,20,.06),rgba(7,11,20,.34));
+  transition:opacity .4s;
+}
+.vwrap.playing::after{opacity:0}
+.vposter{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.vwrap:hover .vposter{transform:scale(1.03)}
+.vwrap video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;background:#000}
+.vwrap.playing .vposter{visibility:hidden}
+.vplay{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;
+  width:70px;height:70px;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(234,242,251,.55);background:rgba(7,11,20,.34);
+  backdrop-filter:blur(4px);transition:transform .35s,border-color .35s,background .35s;
+}
+.vplay span{
+  position:absolute;left:50%;top:50%;transform:translate(-36%,-50%);
+  width:0;height:0;border-left:15px solid var(--ice);
+  border-top:9px solid transparent;border-bottom:9px solid transparent;
+}
+.vplay:hover{transform:translate(-50%,-50%) scale(1.08);border-color:var(--frost);background:rgba(157,192,226,.2)}
+.vwrap.playing .vplay{display:none}
+.vclose{
+  position:absolute;right:9px;top:9px;z-index:6;width:36px;height:36px;border-radius:50%;
+  border:1px solid rgba(234,242,251,.4);background:rgba(7,11,20,.66);color:var(--ice);
+  cursor:pointer;font-size:.85rem;line-height:1;display:none;place-items:center;backdrop-filter:blur(4px);
+}
+.vwrap.playing .vclose{display:grid}
+.vclose:hover{background:rgba(157,192,226,.3);border-color:var(--frost)}
+.vwrap video::-webkit-media-controls-download-button{display:none!important}
+@media(max-width:560px){.vgrid{grid-template-columns:1fr;max-width:360px}}
+
 /* ---------- about / contact ---------- */
 .about{
   background:
@@ -224,28 +268,23 @@ footer{
   </div>
 </section>
 
-<section class="booths">
+<section class="films">
   <div class="wrap">
-    <p class="eyebrow">From the photo booth</p>
-    <h2>Everyone came back <em>for another round</em></h2>
-    <div class="stripgrid">
-      <figure class="strip"><img src="media/strip-1.jpg" alt="Photo booth strip" loading="lazy" width="700" height="2166"></figure>
-      <figure class="strip"><img src="media/strip-2.jpg" alt="Photo booth strip" loading="lazy" width="700" height="2166"></figure>
-      <figure class="strip"><img src="media/strip-3.jpg" alt="Photo booth strip" loading="lazy" width="700" height="2166"></figure>
-      <figure class="strip"><img src="media/strip-4.jpg" alt="Photo booth strip" loading="lazy" width="700" height="2166"></figure>
-      <figure class="strip"><img src="media/strip-5.jpg" alt="Photo booth strip" loading="lazy" width="700" height="2166"></figure>
-      <figure class="strip"><img src="media/strip-6.jpg" alt="Photo booth strip" loading="lazy" width="700" height="2166"></figure>
-    </div>
-  </div>
-</section>
-
-<section class="room">
-  <div class="wrap">
-    <p class="eyebrow">The night</p>
-    <h2>Karaoke, dancing, <em>and a full room</em></h2>
-    <div class="roomgrid">
-      <figure class="frame tall"><img src="media/room-1.jpg" alt="The room at the SRM Holiday Party" loading="lazy"></figure>
-      <figure class="frame"><img src="media/room-2.jpg" alt="Karaoke at the SRM Holiday Party" loading="lazy"></figure>
+    <p class="eyebrow">The night, in motion</p>
+    <h2>Two moments <em>from the party</em></h2>
+    <div class="vgrid">
+      <figure class="vcard">
+        <div class="vwrap" data-src="media/video/IMG_4687.mp4">
+          <img src="media/video/IMG_4687.jpg" alt="Video still from the SRM Holiday Party" class="vposter">
+          <button class="vplay" type="button" aria-label="Play video"><span></span></button>
+        </div>
+      </figure>
+      <figure class="vcard">
+        <div class="vwrap" data-src="media/video/IMG_4689.mp4">
+          <img src="media/video/IMG_4689.jpg" alt="Video still from the SRM Holiday Party" class="vposter">
+          <button class="vplay" type="button" aria-label="Play video"><span></span></button>
+        </div>
+      </figure>
     </div>
   </div>
 </section>
@@ -289,6 +328,38 @@ footer{
     frag.appendChild(s);
   }
   host.appendChild(frag);
+
+  /* ---- films: click to play, visible controls, real stop button ---- */
+  Array.prototype.forEach.call(document.querySelectorAll('.vwrap'), function(w){
+    var v=null;
+    function stop(e){
+      if(e){ e.preventDefault(); e.stopPropagation(); }
+      if(v){ v.pause(); v.removeAttribute('src'); v.load(); v.remove(); v=null; }
+      var x=w.querySelector('.vclose'); if(x) x.remove();
+      w.classList.remove('playing');
+    }
+    function play(e){
+      if(e) e.stopPropagation();
+      if(v) return;
+      v=document.createElement('video');
+      v.src=w.dataset.src;
+      v.controls=true; v.playsInline=true;
+      v.setAttribute('controlsList','nodownload noplaybackrate');
+      v.setAttribute('disablePictureInPicture','');
+      v.setAttribute('preload','auto');
+      v.addEventListener('contextmenu',function(ev){ ev.preventDefault(); });
+      v.addEventListener('click',function(ev){ ev.stopPropagation(); });
+      v.addEventListener('ended',function(){ stop(); });
+      w.appendChild(v);
+      var x=document.createElement('button');
+      x.type='button'; x.className='vclose'; x.setAttribute('aria-label','Stop video'); x.textContent='✕';
+      x.addEventListener('click',stop);
+      w.appendChild(x);
+      w.classList.add('playing');
+      v.play();
+    }
+    w.addEventListener('click',play);
+  });
 })();
 </script>
 </body>
