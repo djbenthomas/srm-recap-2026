@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRM Holiday Party | JW Marriott Nashville</title>
+<meta name="description" content="SRM Holiday Party at the JW Marriott Nashville, December 10, 2026. Photo booth and karaoke by As You Like It Entertainment.">
+<meta property="og:title" content="SRM Holiday Party | JW Marriott Nashville">
+<meta property="og:description" content="December 10, 2026 — thank you for a wonderful night.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="media/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --midnight:#070b14;
+  --midnight-2:#0d1424;
+  --ice:#eaf2fb;
+  --frost:#9dc0e2;
+  --frost-dim:#6d8aab;
+  --silver:rgba(234,242,251,.16);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--midnight);color:var(--ice);font-family:var(--sans);font-weight:300;
+  line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* ---------- snow ---------- */
+.snowfall{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.snowfall i{
+  position:absolute;top:-12px;display:block;border-radius:50%;
+  background:rgba(255,255,255,.75);filter:blur(.3px);
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  0%{transform:translate3d(0,-10px,0);opacity:0}
+  10%{opacity:.9}
+  90%{opacity:.7}
+  100%{transform:translate3d(28px,105vh,0);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.snowfall{display:none}}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:100svh;display:grid;place-items:center;
+  text-align:center;padding:clamp(70px,12vh,120px) 20px clamp(60px,10vh,90px);
+  isolation:isolate;overflow:hidden;
+}
+.hero .bg{
+  position:absolute;inset:0;z-index:-2;
+  background:url('media/hero.jpg') center/cover no-repeat;
+  filter:saturate(.86) brightness(.92);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(ellipse at 50% 30%,rgba(7,11,20,.30),rgba(7,11,20,.80) 58%,#070b14 94%),
+    linear-gradient(180deg,rgba(7,11,20,.80) 0%,rgba(7,11,20,.18) 42%,#070b14 97%);
+}
+.hero-inner{max-width:860px;width:100%}
+.lockup{width:clamp(210px,42vw,340px);margin:0 auto 26px;filter:drop-shadow(0 4px 18px rgba(0,0,0,.5))}
+.kicker{
+  font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--frost);margin-bottom:18px;
+}
+h1{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(1.9rem,7.2vw,3.9rem);line-height:1.12;letter-spacing:-.01em;
+}
+h1 .divider{display:block;color:var(--frost);font-style:italic;font-size:.62em;margin:6px 0}
+.dateline{
+  margin-top:24px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--frost-dim);
+}
+.hero .finial{
+  width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--frost),transparent);
+  margin:30px auto 0;
+}
+
+/* ---------- shared ---------- */
+section{padding:clamp(56px,9vw,104px) 20px}
+.wrap{max-width:1080px;margin:0 auto}
+.eyebrow{
+  font-size:.64rem;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--frost);margin-bottom:18px;text-align:center;
+}
+h2{
+  font-family:var(--serif);font-weight:300;font-size:clamp(1.7rem,5vw,2.6rem);
+  line-height:1.16;text-align:center;
+}
+h2 em{font-style:italic;color:var(--frost)}
+
+/* ---------- thank you ---------- */
+.thanks{background:linear-gradient(180deg,#070b14,#0c1322 45%,#070b14)}
+.card{
+  max-width:720px;margin:0 auto;position:relative;padding:clamp(26px,5vw,46px);
+  border:1px solid var(--silver);border-radius:2px;
+  background:linear-gradient(180deg,rgba(157,192,226,.055),rgba(157,192,226,.015));
+  box-shadow:0 30px 80px -50px #000;
+}
+.card::before,.card::after{
+  content:"";position:absolute;width:14px;height:14px;border:1px solid rgba(157,192,226,.5)
+}
+.card::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.card::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.card p{font-size:clamp(1rem,2.6vw,1.1rem);color:#dae6f4;line-height:1.85}
+.card p + p{margin-top:16px}
+.card strong{font-weight:500;color:#fff}
+.signoff{margin-top:26px;font-family:var(--serif);font-size:1.18rem;line-height:1.6;color:var(--ice)}
+.signoff .holiday{display:block;font-style:italic;color:var(--frost);margin-bottom:4px}
+
+/* ---------- booths ---------- */
+.booths{background:#070b14}
+.stripgrid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));
+  gap:clamp(10px,1.6vw,20px);margin-top:clamp(30px,5vw,52px);
+}
+.strip{
+  position:relative;overflow:hidden;border-radius:2px;background:#0d1424;
+  border:1px solid rgba(157,192,226,.14);
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;
+}
+.strip img{width:100%;height:auto;aspect-ratio:569/1760;object-fit:cover}
+.strip:hover{transform:translateY(-5px);box-shadow:0 22px 50px -22px rgba(0,0,0,.95)}
+
+/* ---------- room ---------- */
+.room{background:linear-gradient(180deg,#070b14,#0a1120 50%,#070b14)}
+.roomgrid{
+  display:grid;grid-template-columns:1fr;gap:clamp(12px,2.4vw,22px);
+  margin-top:clamp(30px,5vw,52px);
+}
+.frame{
+  position:relative;overflow:hidden;border-radius:2px;
+  border:1px solid rgba(157,192,226,.14);background:#0d1424;
+}
+.frame img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.frame:hover img{transform:scale(1.025)}
+.frame .cap{
+  position:absolute;left:0;right:0;bottom:0;padding:26px 18px 12px;
+  font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:#cfe0f2;
+  background:linear-gradient(180deg,transparent,rgba(7,11,20,.86));
+}
+.frame.tall img{aspect-ratio:16/10}
+/* full-width photo goes edge to edge, second one below */
+.roomgrid .frame:first-child{margin-inline:calc(20px * -1)}
+@media(min-width:760px){
+  .roomgrid{grid-template-columns:1.55fr 1fr;align-items:stretch}
+  .roomgrid .frame:first-child{margin-inline:0}
+  .roomgrid .frame:first-child img{aspect-ratio:auto;height:100%}
+}
+
+/* ---------- about / contact ---------- */
+.about{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(157,192,226,.10),transparent 62%),
+    #05080f;
+  border-top:1px solid rgba(157,192,226,.12);
+}
+.about-inner{max-width:660px;margin:0 auto;text-align:center}
+.asu-logo{width:clamp(90px,20vw,128px);margin:0 auto 22px;opacity:.95}
+.about p.lede{
+  font-size:clamp(.98rem,2.6vw,1.08rem);color:#cfdcea;margin-top:16px;
+}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 28px;border:1px solid var(--frost);color:var(--ice);
+  text-decoration:none;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  background:transparent;transition:background .35s,color .35s,transform .35s;
+}
+.btn:hover{background:var(--frost);color:#070b14;transform:translateY(-2px)}
+.btn.ghost{border-color:rgba(234,242,251,.28)}
+.btn.ghost:hover{border-color:var(--frost);background:rgba(157,192,226,.14);color:var(--ice)}
+.contact-line{
+  margin-top:26px;font-size:.78rem;letter-spacing:.06em;color:var(--frost-dim);
+}
+.contact-line a{color:var(--frost);text-decoration:none}
+.contact-line a:hover{color:#fff}
+footer{
+  padding:34px 20px 46px;text-align:center;font-size:.66rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--frost-dim);background:#05080f;
+}
+</style>
+</head>
+<body>
+
+<div class="snowfall" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="bg"></div>
+  <div class="hero-inner">
+    <img class="lockup" src="media/srm-lockup.png" alt="SRM Holiday Party · Nashville · 2026">
+    <p class="kicker">A Holiday Party</p>
+    <h1>
+      SRM Holiday Party
+      <span class="divider">|</span>
+      JW Marriott Nashville
+    </h1>
+    <p class="dateline">December 10, 2026</p>
+    <div class="finial"></div>
+  </div>
+</header>
+
+<section class="thanks">
+  <div class="wrap">
+    <p class="eyebrow">With gratitude</p>
+    <div class="card">
+      <p>Thank you to Kim, Tammy, and the entire SRM team for having me at your holiday party. I loved seeing everyone get into karaoke and come back to the photo booth for another round. A special thank-you to <strong>Savannah</strong> for being so helpful throughout the event, to <strong>Cole</strong> for letting me plug into his sound system, and to the entire <strong>AV crew and JW Marriott Nashville team</strong> for making everything run so smoothly. It was a pleasure working with all of you.</p>
+      <p class="signoff">
+        <span class="holiday">Happy holidays,</span>
+        Ben Thomas<br>
+        As You Like It Entertainment
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="booths">
+  <div class="wrap">
+    <p class="eyebrow">From the photo booth</p>
+    <h2>Everyone came back <em>for another round</em></h2>
+    <div class="stripgrid">
+      <figure class="strip"><img src="media/strip-1.jpg" alt="Photo booth strip" loading="lazy" width="700" height="2166"></figure>
+      <figure class="strip"><img src="media/strip-2.jpg" alt="Photo booth strip" loading="lazy" width="700" height="2166"></figure>
+      <figure class="strip"><img src="media/strip-3.jpg" alt="Photo booth strip" loading="lazy" width="700" height="2166"></figure>
+      <figure class="strip"><img src="media/strip-4.jpg" alt="Photo booth strip" loading="lazy" width="700" height="2166"></figure>
+      <figure class="strip"><img src="media/strip-5.jpg" alt="Photo booth strip" loading="lazy" width="700" height="2166"></figure>
+      <figure class="strip"><img src="media/strip-6.jpg" alt="Photo booth strip" loading="lazy" width="700" height="2166"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="room">
+  <div class="wrap">
+    <p class="eyebrow">The night</p>
+    <h2>Karaoke, dancing, <em>and a full room</em></h2>
+    <div class="roomgrid">
+      <figure class="frame tall"><img src="media/room-1.jpg" alt="The room at the SRM Holiday Party" loading="lazy"></figure>
+      <figure class="frame"><img src="media/room-2.jpg" alt="Karaoke at the SRM Holiday Party" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap">
+    <div class="about-inner">
+      <img class="asu-logo" src="media/asu-logo.png" alt="As You Like It Entertainment">
+      <h2>As You Like It <em>Entertainment</em></h2>
+      <p class="lede">Ben Thomas provides DJ and MC services, karaoke, and photo booths for corporate events and private parties in Nashville.</p>
+      <div class="btns">
+        <a class="btn" href="mailto:djbenthomas@gmail.com?subject=Event%20inquiry%20%E2%80%94%20As%20You%20Like%20It%20Entertainment">Get in touch with Ben</a>
+        <a class="btn ghost" href="https://as-ulikeit.com" target="_blank" rel="noopener">as-ulikeit.com</a>
+      </div>
+      <p class="contact-line">
+        <a href="tel:+16615330100">(661) 533-0100</a> &nbsp;·&nbsp; <a href="mailto:djbenthomas@gmail.com">djbenthomas@gmail.com</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>As You Like It Entertainment · Nashville, Tennessee</footer>
+
+<script>
+(function(){
+  "use strict";
+  var host=document.querySelector('.snowfall');
+  if(!host || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var n = window.innerWidth < 700 ? 26 : 44;
+  var frag=document.createDocumentFragment();
+  for(var i=0;i<n;i++){
+    var s=document.createElement('i');
+    var size=(Math.random()*3+1.2).toFixed(1);
+    s.style.width=size+'px';
+    s.style.height=size+'px';
+    s.style.left=(Math.random()*100).toFixed(2)+'%';
+    s.style.opacity=(Math.random()*0.5+0.25).toFixed(2);
+    s.style.animationDuration=(Math.random()*16+14).toFixed(1)+'s';
+    s.style.animationDelay=(-Math.random()*30).toFixed(1)+'s';
+    frag.appendChild(s);
+  }
+  host.appendChild(frag);
+})();
+</script>
+</body>
+</html>
